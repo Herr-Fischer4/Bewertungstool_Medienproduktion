@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewertung Erklärvideo 8II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for a teacher, calm and quick on an iPad
+   IDEA a corrected sheet on squared maths paper: red-pen points in the margin
+   PICTURE the live "Leistungs-Sechseck": six criteria as a constructed hexagon on Karopapier, plus the grade in red pen
+   COLOUR paper white with blue squares, ink blue #1b3fae, correction red #d8262c, highlighter yellow #ffe86b
+   TYPE Kalam for red-pen marks, Atkinson Hyperlegible for everything readable
+   LAYOUT laptop/iPad landscape: criteria left, sticky hexagon card right; phone/portrait: slim sticky score bar, then criteria */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcff,#0f1830);--grid:light-dark(#dfe7f7,#1c2949);--ink:light-dark(#10204d,#e8eeff);--soft:light-dark(#4b5a80,#a9b6d8);--blue:light-dark(#1b3fae,#8fb0ff);--red:light-dark(#d8262c,#ff6b6f);--hl:light-dark(#ffe86b,#5c4f0c);--card:light-dark(#ffffff,#15213f);--line:light-dark(#c9d3ea,#2b3a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(3vw,16px) 48px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 4px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+nav a{padding:10px 16px;border-radius:999px;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);font-weight:700;min-height:44px}
+nav a[aria-current=page]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.primary{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:700}
+input,select,textarea{font-size:16px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+.people{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.people button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.2;padding:8px 14px}
+.people button small{color:var(--soft)}
+.people button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.people .done{color:var(--red);font-family:Kalam,'Chalkboard SE','Marker Felt','Comic Sans MS',cursive}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.crit{margin-bottom:12px;position:relative}
+.crit header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.crit h3{margin:0;font-size:18px}
+.pts{font-family:Kalam,'Chalkboard SE','Marker Felt','Comic Sans MS',cursive;color:var(--red);font-size:28px;line-height:1;white-space:nowrap}
+.pts small{font-size:18px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+.levels button{text-align:left;font-size:14px;line-height:1.3;padding:8px 10px}
+.levels button b{display:block;font-size:15px}
+.levels button[aria-pressed=true]{background:var(--hl);border-color:var(--ink)}
+.fine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fine button{width:44px;padding:0;font-weight:700;font-size:20px}
+.desc{color:var(--soft);font-size:14px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{min-height:36px;padding:4px 10px;font-size:14px;border-radius:999px}
+.chips button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:700}
+.note{width:100%;min-height:44px;resize:vertical}
+.side{position:sticky;top:12px}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.score{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:4px}
+.big{font-family:Kalam,'Chalkboard SE','Marker Felt','Comic Sans MS',cursive;color:var(--red);font-size:clamp(44px,7vw,64px);line-height:.9}
+.grade{font-family:Kalam,'Chalkboard SE','Marker Felt','Comic Sans MS',cursive;color:var(--red);font-size:clamp(56px,9vw,84px);line-height:.85;border:3px solid var(--red);border-radius:50%;width:1.35em;height:1.35em;display:grid;place-items:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.lbl{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
+.bar{display:none}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px}
+.ov a{color:var(--blue);font-weight:700}
+.red{color:var(--red);font-family:Kalam,'Chalkboard SE','Marker Felt','Comic Sans MS',cursive;font-size:20px}
+.msg{padding:10px 14px;border-radius:10px;background:var(--hl);margin:8px 0}
+.hidden{display:none!important}
+dialog{border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:420px}
+dialog::backdrop{background:#0008}
+.keyrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}.bar{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;margin-bottom:10px}.bar .red{font-size:26px}}
+@media(max-width:600px){.levels{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav,.people,.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Bewertung Erklärvideo Geometrie</h1>
+<p class="sub">Gleichwertiges Prüfungsformat, Mathematik 8 II · 30 Punkte · Raster aus der Planung</p>
+<nav id="nav">
+<a href="#bewerten">Bewerten</a>
+<a href="#uebersicht">Übersicht und Export</a>
+<a href="#schueler">Für Schüler</a>
+<a href="#einstellungen">Einstellungen</a>
+</nav>
+<div id="store" class="msg hidden">Dieser Browser speichert nicht dauerhaft. Bitte nach dem Bewerten eine Sicherung herunterladen (Übersicht und Export).</div>
+
+<section id="v-bewerten">
+<div class="people" id="people"></div>
+<div class="bar"><span id="barName"></span><span class="red" id="barPts"></span><span class="red" id="barGrade"></span></div>
+<div class="grid">
+<div>
+<div class="card crit" style="margin-bottom:12px">
+<div class="row" style="margin:0">
+<label style="flex:1 1 12em"><span class="lbl">Name</span><input id="name" style="width:100%"></label>
+<label><span class="lbl">Aufgabe</span><select id="task"><option value="A">A · Dreieck (SsW)</option><option value="B">B · Viereck</option></select></label>
+<label><span class="lbl">Videolänge (s)</span><input id="secs" inputmode="numeric" style="width:6em"></label>
+</div>
+<p class="desc" id="secsHint"></p>
+</div>
+<div id="crits"></div>
+</div>
+<aside class="side card">
+<div class="fig"><svg id="hex" role="img" aria-label="Leistungs-Sechseck"></svg></div>
+<div class="score"><div><span class="lbl">Punkte</span><div class="big" id="sum"></div></div><div><span class="lbl">Note</span><div class="grade" id="grade"></div></div></div>
+<label style="display:block;margin-top:12px"><span class="lbl">Gesamtkommentar</span><textarea id="general" class="note" rows="3" style="width:100%"></textarea></label>
+<div class="row noprint">
+<button class="primary" id="fbBtn">Feedbackbogen herunterladen</button>
+<button id="clearOne">Bewertung leeren</button>
+</div>
+<p class="desc" id="dlMsg"></p>
+</aside>
+</div>
+</section>
+
+<section id="v-uebersicht" class="hidden">
+<h2>Alle Abgaben</h2>
+<p class="sub">Tippe auf einen Namen, um die Bewertung zu öffnen.</p>
+<div class="scroll"><table id="ov" class="ov"></table></div>
+<div class="row">
+<button class="primary" id="csvBtn">Notenliste als CSV</button>
+<button id="allFb">Alle Feedbackbögen (eine Datei)</button>
+<button id="jsonBtn">Sicherung herunterladen</button>
+<label class="lbl" style="margin:0"><span style="display:inline-block;font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer">Sicherung laden</span><input type="file" id="jsonIn" accept=".json,application/json" class="hidden"></label>
+</div>
+<p class="desc" id="ovMsg"></p>
+<p class="desc">Die Daten bleiben nur in diesem Browser auf diesem iPad und werden nicht hochgeladen. Für Notenbuch und Archiv die CSV bzw. Sicherung herunterladen.</p>
+</section>
+
+<section id="v-schueler" class="hidden">
+<h2>So wird dein Erklärvideo bewertet</h2>
+<p class="sub">Sechs Kriterien, zusammen 30 Punkte. Dein Ergebnis siehst du als Sechseck: Je weiter eine Ecke außen liegt, desto mehr Punkte hast du dort.</p>
+<div class="scroll"><table id="rub"></table></div>
+<h2 style="margin-top:20px">Notenschlüssel</h2>
+<div class="scroll"><table id="keyTab"></table></div>
+</section>
+
+<section id="v-einstellungen" class="hidden">
+<h2>Notenschlüssel</h2>
+<p class="sub">Mindestpunktzahl für jede Note. Vorschlag, mit der Fachschaft abstimmen.</p>
+<div class="keyrow" id="keyEd"></div>
+<h2 style="margin-top:20px">Liste</h2>
+<div class="row" style="margin-top:0">
+<button id="addSt">Person hinzufügen</button>
+<button id="delSt">Ausgewählte Person entfernen</button>
+<button id="resetAll">Alles zurücksetzen</button>
+</div>
+<p class="desc">Neue Personen bekommen den Namen „Person n“ und Aufgabe A; Name und Aufgabe änderst du beim Bewerten.</p>
+</section>
+</div>
+
+<dialog id="dlg"><p id="dlgText"></p><div class="row"><button id="dlgNo">Abbrechen</button><button class="primary" id="dlgYes">Ja</button></div></dialog>
+
+<script>
+{
+const C=[
+{k:'mk',s:'Korrektheit',n:'Mathematische Korrektheit',max:6,f:'Konstruktion ist fehlerfrei; alle Punkte, Strecken und Winkel stimmen.',h:'Kleine Mängel, z. B. ungenaue Schnitte oder fehlende Beschriftung.',z:'Grundlegend falsch oder unvollständig.',c:['Konstruktion fehlerfrei','Ungenauer Schnittpunkt','Beschriftung fehlt','Falscher Schnittpunkt','Winkel am falschen Eckpunkt','Unvollständig']},
+{k:'mb',s:'Begründung',n:'Mathematische Begründung',max:4,f:'Passender Kongruenzsatz (beim Viereck für beide Teildreiecke) genannt, Eindeutigkeit sauber begründet.',h:'Kongruenzsatz genannt, Begründung lückenhaft (z. B. Bedingung fehlt).',z:'Keine Begründung oder falscher Kongruenzsatz.',c:['Kongruenzsatz und Bedingung korrekt','Bedingung fehlt','Falscher Kongruenzsatz','Nur ein Teildreieck begründet']},
+{k:'fs',s:'Fachsprache',n:'Fachsprache und Erklärung',max:8,f:'Schritte flüssig und mit Fachbegriffen erklärt; Konstruktionsbeschreibung korrekt.',h:'Verständlich, aber oft Alltagssprache („ich ziehe eine Linie“).',z:'Keine oder unverständliche Erklärung.',c:['Sehr präzise Fachsprache','Oft Alltagssprache','Beschreibung lückenhaft','Schritte nicht nummeriert','Erklärung zu schnell']},
+{k:'gg',s:'GeoGebra',n:'GeoGebra-Werkzeuge',max:6,f:'Werkzeuge sinnvoll genutzt; Navigation zum Vorwärts-Klicken sauber vorbereitet.',h:'Werkzeuge genutzt, aber Navigation hakt oder Schritte unlogisch gruppiert.',z:'Konstruktion statisch (z. B. nur als Bild), kein Vorwärts-Klicken.',c:['Navigation sauber','Mehrere Schritte pro Klick','Hilfsobjekte stören','Keine Navigationsleiste']},
+{k:'md',s:'Medien',n:'Mediale Umsetzung und Zeit',max:4,f:'Ton klar, Bild ruhig, höchstens 60 Sekunden.',h:'Ton oder Bild unruhig, oder leicht überzogen (bis 75 Sekunden).',z:'Ton unverständlich oder Zeit stark überschritten.',c:['Ton klar','Hintergrundgeräusche','Zu leise','Bild unruhig','Zeit überschritten']},
+{k:'sb',s:'Storyboard',n:'Storyboard',max:2,f:'Vollständig und passt zum Video.',h:'Unvollständig oder weicht stark vom Video ab.',z:'Kein Storyboard abgegeben.',c:['Passt zum Video','Unvollständig','Weicht vom Video ab']}];
+const TOTAL=C.reduce((a,c)=>a+c.max,0);
+const KEY='bewertung-erklaervideo-8ii';
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>(Math.round(n*2)/2).toLocaleString('de-DE');
+const blank=(i,name)=>({id:'p'+Date.now().toString(36)+i,name:name||'Person '+(i+1),task:i%2?'B':'A',secs:'',scores:{},chips:{},notes:{},general:''});
+const sample=()=>{const st=[...Array(7)].map((_,i)=>blank(i,'Referendar '+(i+1)));st[0]=Object.assign(st[0],{secs:'64',scores:{mk:6,mb:4,fs:6,gg:5,md:2,sb:2},chips:{mk:['Konstruktion fehlerfrei'],fs:['Oft Alltagssprache'],md:['Zeit überschritten'],sb:['Passt zum Video']},notes:{fs:'Bei Schritt 3 „Kreis ziehen“ statt „Kreis um A mit Radius 6,5 cm“.'},general:'Beispielbewertung: Sehr sauber konstruiert. Achte auf Fachbegriffe und die Zeit.'});return{st,cur:st[0].id,key:[26.5,22,17,12,6]}};
+let S,store=true;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){store=false}
+if(!S||!Array.isArray(S.st)||!S.st.length)S=sample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){store=false;$('store').classList.remove('hidden')}};
+const $=id=>document.getElementById(id);
+if(!store)$('store').classList.remove('hidden');
+const cur=()=>S.st.find(p=>p.id===S.cur)||S.st[0];
+const sum=p=>C.reduce((a,c)=>a+(+p.scores[c.k]||0),0);
+const rated=p=>C.every(c=>p.scores[c.k]!=null);
+const grade=p=>{const s=sum(p);const i=S.key.findIndex(m=>s>=m);return i<0?6:i+1};
+const level=(c,v)=>v==null?'':v>=c.max?c.f:v<=0?c.z:c.h;
+
+function people(){
+$('people').innerHTML=S.st.map(p=>`<button data-id="${esc(p.id)}" aria-pressed="${p.id===cur().id}"><span>${esc(p.name)}</span><small>Aufgabe ${esc(p.task)} · ${rated(p)?`<span class="done">${fmt(sum(p))} P · Note ${grade(p)}</span>`:Object.keys(p.scores).length?'in Arbeit':'offen'}</small></button>`).join('');
+}
+function crits(){
+const p=cur();
+$('crits').innerHTML=C.map(c=>{const v=p.scores[c.k];const ch=p.chips[c.k]||[];return `<div class="card crit" data-k="${c.k}">
+<header><h3>${c.n}</h3><span class="pts">${v==null?'–':fmt(v)}<small> / ${c.max}</small></span></header>
+<div class="levels">${[[c.max,'Voll',c.f],[c.max/2,'Halb',c.h],[0,'Keine',c.z]].map(([val,t,d])=>`<button data-set="${val}" aria-pressed="${v===val}"><b>${t} · ${fmt(val)} P</b>${d}</button>`).join('')}</div>
+<div class="fine"><button data-step="-0.5" aria-label="einen halben Punkt weniger">−</button><button data-step="0.5" aria-label="einen halben Punkt mehr">+</button><span class="desc">${v!=null&&v!==0&&v!==c.max&&v!==c.max/2?'Zwischenwert: '+esc(level(c,v)):'Feinabstufung in halben Punkten'}</span></div>
+<div class="chips">${c.c.map(t=>`<button data-chip="${esc(t)}" aria-pressed="${ch.includes(t)}">${esc(t)}</button>`).join('')}</div>
+<input class="note" data-note placeholder="Eigene Notiz zu diesem Kriterium" value="${esc(p.notes[c.k]||'')}">
+</div>`}).join('');
+}
+function hexSvg(p,W,H,big){
+const cx=W/2,cy=H/2,R=Math.max(40,Math.min(H/2-48,W/2-92)),n=C.length;
+const pt=(i,f)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*f*Math.cos(a),cy+R*f*Math.sin(a)]};
+const poly=f=>C.map((c,i)=>pt(i,f(c)).map(x=>x.toFixed(1)).join(',')).join(' ');
+let s='';
+[0.5,1].forEach(f=>s+=`<polygon points="${poly(()=>f)}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="${f<1?'4 4':''}"/>`);
+C.forEach((c,i)=>{const[x,y]=pt(i,1);s+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`});
+s+=`<polygon points="${poly(c=>(+p.scores[c.k]||0)/c.max)}" fill="color-mix(in srgb,var(--red) 22%,transparent)" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`;
+C.forEach((c,i)=>{const v=p.scores[c.k];const[x,y]=pt(i,(+v||0)/c.max);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--card)" stroke="var(--red)" stroke-width="2.5"/>`;
+const[lx,ly]=pt(i,1);const dx=lx-cx,anc=Math.abs(dx)<8?'middle':dx>0?'start':'end',oy=ly<cy-5?-28:ly>cy+5?20:-6,ox=anc==='start'?8:anc==='end'?-8:0;
+s+=`<text x="${(lx+ox).toFixed(1)}" y="${(ly+oy).toFixed(1)}" text-anchor="${anc}" font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${c.s}<tspan x="${(lx+ox).toFixed(1)}" dy="17" fill="var(--red)" font-weight="700">${v==null?'–':fmt(v)} / ${c.max}</tspan></text>`});
+return s;
+}
+const hex=$('hex');
+const drawHex=()=>{hex.innerHTML=hexSvg(cur(),hex.clientWidth||320,hex.clientHeight||300)};
+const ro=new ResizeObserver(drawHex);ro.observe(hex);
+function result(){
+const p=cur(),s=sum(p),done=rated(p);
+$('sum').textContent=fmt(s)+' / '+TOTAL;
+$('grade').textContent=done?grade(p):'?';
+$('barName').textContent=p.name;$('barPts').textContent=fmt(s)+' P';$('barGrade').textContent=done?'Note '+grade(p):'Note ?';
+drawHex();people();
+}
+function head(){
+const p=cur();$('name').value=p.name;$('task').value=p.task;$('secs').value=p.secs;$('general').value=p.general;secsHint();
+}
+function secsHint(){
+const t=parseInt(cur().secs,10);
+$('secsHint').textContent=isNaN(t)?'Videolänge eintragen: bis 60 s volle, bis 75 s halbe Punkte bei „Medien und Zeit“.':t<=60?'Zeitlimit eingehalten.':t<=75?'Leicht überzogen: höchstens halbe Punkte bei „Medien und Zeit“.':'Zeit stark überschritten: 0 Punkte bei „Medien und Zeit“ laut Raster.';
+}
+function all(){head();crits();result()}
+
+$('people').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;S.cur=b.dataset.id;save();all()});
+$('crits').addEventListener('click',e=>{const card=e.target.closest('[data-k]');if(!card)return;const c=C.find(x=>x.k===card.dataset.k),p=cur();
+const set=e.target.closest('[data-set]'),st=e.target.closest('[data-step]'),chip=e.target.closest('[data-chip]');
+if(set)p.scores[c.k]=+set.dataset.set;
+else if(st){const d=+st.dataset.step,o=p.scores[c.k];const v=o==null?(d>0?d:c.max+d):o+d;p.scores[c.k]=Math.min(c.max,Math.max(0,v))}
+else if(chip){const a=p.chips[c.k]||(p.chips[c.k]=[]);const t=chip.dataset.chip;const i=a.indexOf(t);i<0?a.push(t):a.splice(i,1)}
+else return;
+save();crits();result()});
+$('crits').addEventListener('input',e=>{if(!e.target.matches('[data-note]'))return;cur().notes[e.target.closest('[data-k]').dataset.k]=e.target.value;save()});
+$('name').addEventListener('input',e=>{cur().name=e.target.value;save();people();$('barName').textContent=e.target.value});
+$('task').addEventListener('change',e=>{cur().task=e.target.value;save();people()});
+$('secs').addEventListener('input',e=>{cur().secs=e.target.value;save();secsHint()});
+$('general').addEventListener('input',e=>{cur().general=e.target.value;save()});
+
+let ask=null;
+const confirmIn=(t,fn)=>{$('dlgText').textContent=t;ask=fn;$('dlg').showModal()};
+$('dlgNo').onclick=()=>$('dlg').close();
+$('dlgYes').onclick=()=>{$('dlg').close();if(ask)ask()};
+$('clearOne').onclick=()=>confirmIn('Bewertung von „'+cur().name+'“ leeren? Name und Aufgabe bleiben.',()=>{Object.assign(cur(),{secs:'',scores:{},chips:{},notes:{},general:''});save();all()});
+
+let dl=null;
+const getDl=async()=>{if(dl!==null)return dl;try{dl=await window.claude?.use?.('downloads')??false}catch(e){dl=false}return dl};
+async function offer(filename,data,msgEl){
+const d=window.claude?await getDl():false;
+if(!d){try{const mime=filename.endsWith('.csv')?'text/csv':filename.endsWith('.json')?'application/json':'text/html';const u=URL.createObjectURL(new Blob([data],{type:mime+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$(msgEl).textContent='Heruntergeladen: '+filename}catch(e){$(msgEl).textContent='Herunterladen nicht möglich.'}return}
+try{await d.save({filename,data});$(msgEl).textContent='Gespeichert: '+filename}
+catch(e){$(msgEl).textContent=e&&e.code==='declined'?'Abgebrochen.':'Speichern nicht möglich ('+(e&&e.code||'Fehler')+').'}
+}
+const safe=s=>String(s).replace(/[^\wÄÖÜäöüß -]/g,'').trim().replace(/\s+/g,'_')||'Feedback';
+function fbBody(p){
+const done=rated(p);
+return `<section class="sheet"><h1>Feedback: Erklärvideo Geometrie</h1>
+<p class="meta"><b>${esc(p.name)}</b> · Aufgabe ${esc(p.task)} (${p.task==='A'?'Dreieck':'Viereck'})${p.secs?' · Videolänge '+esc(p.secs)+' s':''}</p>
+<div class="top"><svg viewBox="0 0 420 330" width="420" height="330">${hexSvg(p,420,330,true)}</svg>
+<div><p class="lbl">Punkte</p><p class="big">${fmt(sum(p))} / ${TOTAL}</p><p class="lbl">Note</p><p class="big">${done?grade(p):'–'}</p></div></div>
+<table><thead><tr><th>Kriterium</th><th class="n">Punkte</th><th>Das hast du erreicht</th><th>Hinweise</th></tr></thead><tbody>
+${C.map(c=>{const v=p.scores[c.k];const ch=(p.chips[c.k]||[]).map(esc).join(', ');const no=esc(p.notes[c.k]||'');return `<tr><td>${c.n}</td><td class="n">${v==null?'–':fmt(v)} / ${c.max}</td><td>${esc(level(c,v))}</td><td>${[ch,no].filter(Boolean).join('<br>')}</td></tr>`}).join('')}
+</tbody></table>${p.general?`<p class="gen"><b>Gesamtkommentar:</b> ${esc(p.general)}</p>`:''}</section>`;
+}
+const fbDoc=(title,body)=>`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>:root{--ink:#10204d;--red:#d8262c;--line:#c9d3ea;--card:#fff;--bg:#fff}body{font:15px/1.45 system-ui,sans-serif;color:var(--ink);margin:24px;background:#fff}.sheet{max-width:760px;margin:0 auto 40px;page-break-after:always}h1{font-size:26px;margin:0 0 4px}.meta{margin:0 0 8px}.top{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.top svg{max-width:100%;height:auto}.lbl{margin:0;color:#4b5a80;font-size:13px}.big{margin:0 0 8px;color:var(--red);font-size:40px;font-weight:700}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.n{text-align:right;white-space:nowrap}.gen{margin-top:12px}</style></head><body>${body}</body></html>`;
+$('fbBtn').onclick=()=>{const p=cur();offer('Feedback_'+safe(p.name)+'.html',fbDoc('Feedback '+p.name,fbBody(p)),'dlMsg')};
+$('allFb').onclick=()=>offer('Feedbackboegen_alle.html',fbDoc('Feedbackbögen',S.st.map(fbBody).join('')),'ovMsg');
+const csvCell=v=>{const s=String(v??'');return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+$('csvBtn').onclick=()=>{const rows=[['Name','Aufgabe','Videolänge (s)',...C.map(c=>c.n+' ('+c.max+')'),'Summe ('+TOTAL+')','Note','Gesamtkommentar']];
+S.st.forEach(p=>rows.push([p.name,p.task,p.secs,...C.map(c=>p.scores[c.k]==null?'':fmt(p.scores[c.k])),fmt(sum(p)),rated(p)?grade(p):'',p.general]));
+offer('Notenliste_Erklaervideo.csv','﻿'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),'ovMsg')};
+$('jsonBtn').onclick=()=>offer('Sicherung_Bewertung_Erklaervideo.json',JSON.stringify(S,null,1),'ovMsg');
+$('jsonIn').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.st)||!d.st.length)throw 0;S=d;if(!Array.isArray(S.key)||S.key.length!==5)S.key=[26.5,22,17,12,6];save();all();overview();$('ovMsg').textContent='Sicherung geladen: '+S.st.length+' Personen.'}).catch(()=>{$('ovMsg').textContent='Diese Datei ist keine gültige Sicherung.'});e.target.value=''};
+
+function overview(){
+$('ov').innerHTML=`<thead><tr><th>Name</th><th>Aufg.</th>${C.map(c=>`<th class="n">${c.s}<br><small>/${c.max}</small></th>`).join('')}<th class="n">Summe</th><th class="n">Note</th></tr></thead><tbody>${S.st.map(p=>`<tr><td><a href="#bewerten" data-open="${esc(p.id)}">${esc(p.name)}</a></td><td>${esc(p.task)}</td>${C.map(c=>`<td class="n">${p.scores[c.k]==null?'–':fmt(p.scores[c.k])}</td>`).join('')}<td class="n"><b>${fmt(sum(p))}</b></td><td class="n red">${rated(p)?grade(p):'–'}</td></tr>`).join('')}</tbody>`;
+const g=S.st.filter(rated);
+const avg=g.length?(g.reduce((a,p)=>a+grade(p),0)/g.length).toLocaleString('de-DE',{maximumFractionDigits:2}):'–';
+$('ovMsg').textContent=g.length+' von '+S.st.length+' fertig bewertet · Notenschnitt '+avg;
+}
+$('ov').addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a){S.cur=a.dataset.open;save();all()}});
+
+const ranges=()=>{const k=S.key;return[1,2,3,4,5,6].map(g=>{const lo=g<6?k[g-1]:0,hi=g===1?TOTAL:k[g-2]-0.5;return hi<lo?'–':fmt(hi)+' – '+fmt(lo)})};
+function rubric(){
+$('rub').className='';
+$('rub').innerHTML=`<thead><tr><th>Kriterium</th><th class="n">Punkte</th><th>Volle Punkte</th><th>Halbe Punkte</th><th>Keine Punkte</th></tr></thead><tbody>${C.map(c=>`<tr><td><b>${c.n}</b></td><td class="n red">${c.max}</td><td>${c.f}</td><td>${c.h}</td><td>${c.z}</td></tr>`).join('')}<tr><td><b>Gesamt</b></td><td class="n red">${TOTAL}</td><td colspan="3">Zwischenwerte in halben Punkten möglich.</td></tr></tbody>`;
+const r=ranges();
+$('keyTab').innerHTML=`<thead><tr><th>Note</th>${r.map((_,i)=>`<th class="n">${i+1}</th>`).join('')}</tr></thead><tbody><tr><td>Punkte</td>${r.map(x=>`<td class="n">${x}</td>`).join('')}</tr></tbody>`;
+$('keyEd').innerHTML=S.key.map((m,i)=>`<label><span class="lbl">Note ${i+1} ab</span><input type="number" step="0.5" min="0" max="${TOTAL}" data-key="${i}" value="${m}" style="width:100%"></label>`).join('');
+}
+$('keyEd').addEventListener('change',e=>{const i=+e.target.dataset.key;const v=parseFloat(String(e.target.value).replace(',','.'));if(isNaN(v))return;S.key[i]=Math.min(TOTAL,Math.max(0,v));save();rubric();result()});
+$('addSt').onclick=()=>{const p=blank(S.st.length);S.st.push(p);S.cur=p.id;save();all();location.hash='bewerten'};
+$('delSt').onclick=()=>{if(S.st.length<2)return;confirmIn('„'+cur().name+'“ mit Bewertung entfernen?',()=>{S.st=S.st.filter(p=>p.id!==cur().id);S.cur=S.st[0].id;save();all()})};
+$('resetAll').onclick=()=>confirmIn('Alle Bewertungen löschen und mit 7 leeren Einträgen neu beginnen?',()=>{const k=S.key;S={st:[...Array(7)].map((_,i)=>blank(i,'Referendar '+(i+1))),key:k};S.cur=S.st[0].id;save();all()});
+
+const views=['bewerten','uebersicht','schueler','einstellungen'];
+function route(){
+const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'bewerten';
+views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));
+document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+if(v==='uebersicht')overview();if(v==='schueler'||v==='einstellungen')rubric();if(v==='bewerten')drawHex();
+}
+window.addEventListener('hashchange',route);
+all();rubric();route();
+}
+</script>
+</body>
+</html>
